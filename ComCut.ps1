@@ -96,7 +96,7 @@ foreach ($line in $lines) {
         $tempfiles += $chapterfile
         $concat += "|$chapterfile"
         $duration = [double]$end - [double]$start
-        & $ffmpegPath -hide_banner -loglevel error -nostdin -i $infile -ss $start -t $duration -c copy -y $chapterfile
+        & $ffmpegPath -hide_banner -loglevel error -nostdin -i $infile -ss $start -t $duration -c copy -y -map 0 $chapterfile
         $totalcutduration += $startnext - $end
     }
     $start = $startnext
@@ -119,7 +119,7 @@ if ($hascommercials) {
         $tempfiles += $chapterfile
         $concat += "|$chapterfile"
         $duration = [double]$end - [double]$start
-        & $ffmpegPath -hide_banner -loglevel error -nostdin -i $infile -ss $start -t $duration -c copy -y $chapterfile
+        & $ffmpegPath -hide_banner -loglevel error -nostdin -i $infile -ss $start -t $duration -c copy -map 0 -y $chapterfile
     }
     & $ffmpegPath -hide_banner -loglevel error -nostdin -i $metafile -i ("concat:$($concat.Substring(1))") -c copy -map_metadata 0 -y $outfile
 }
