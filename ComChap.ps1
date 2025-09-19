@@ -111,7 +111,7 @@ if ($hascommercials) {
         Add-Content -Path $metafile "END=$([int]($end * 1000))"
         Add-Content -Path $metafile "title=Chapter $i"
     }
-    try {& $ffmpegPath -hide_banner -loglevel error -nostdin -i $infile -i $metafile -c copy -map_metadata 1 -y $outfile}
+    try {& $ffmpegPath -hide_banner -loglevel error -nostdin -i $infile -i $metafile -c copy -map 0 -map_metadata 1 -y $outfile}
     catch {Write-Host "Error running ffmpeg: $infile"}
 }
 If (!(Test-Path $outfile)) {
